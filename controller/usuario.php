@@ -1,4 +1,3 @@
-
 <?php
 
 require_once("../config/conexion.php");
@@ -25,7 +24,6 @@ switch ($op) {
             $sub_array = array();
 
             $sub_array[] = htmlspecialchars($row["user_nom"]);
-            $sub_array[] = htmlspecialchars($row["user_ape"]);
             $sub_array[] = htmlspecialchars($row["user_usuario"]);
 
             $sub_array[] = '
@@ -71,7 +69,6 @@ switch ($op) {
 
         if (
             $user_nom === "" ||
-            $user_ape === "" ||
             $user_usuario === ""
         ) {
 

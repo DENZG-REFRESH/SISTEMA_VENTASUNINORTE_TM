@@ -28,7 +28,7 @@
     <meta name="description" content="Premium Quality and Responsive UI for Dashboard.">
     <meta name="author" content="ThemePixels">
 
-    <title>Bracket Responsive Bootstrap 4 Admin Template</title>
+    <title>Productos | Sistema de Ventas UniNorte</title>
 
     <!-- vendor css -->
     <link href="../../public/lib/font-awesome/css/font-awesome.css" rel="stylesheet">
@@ -39,6 +39,7 @@
 
     <!-- Bracket CSS -->
     <link rel="stylesheet" href="../../public/css/bracket.css">
+    <link rel="stylesheet" href="../../public/css/system-ui.css">
   </head>
 
   <body>
@@ -68,7 +69,7 @@
         <!-- br-menu-link -->
         <ul class="br-menu-sub nav flex-column">
             <li class="nav-item">
-                <a href="#" class="nav-link">Productos</a>
+                <a href="#" class="nav-link active">Productos</a>
             </li>
             <li class="nav-item">
                 <a href="../MntUsuario/index.php" class="nav-link">Usuarios</a>
@@ -130,6 +131,7 @@
         </div><!-- input-group -->
       </div><!-- br-header-left -->
       <div class="br-header-right">
+        <button type="button" class="theme-toggle mg-r-10" data-theme-toggle><i data-theme-icon class="icon ion-ios-moon-outline"></i><span data-theme-label>Modo oscuro</span></button>
         <nav class="nav">
           <div class="dropdown">
             <a href="" class="nav-link pd-x-7 pos-relative" data-toggle="dropdown">
@@ -694,8 +696,8 @@
       </div><!-- br-pageheader -->
       
       <div class="pd-x-20 pd-sm-x-30 pd-t-20 pd-sm-t-30">
-            <h4 class="tx-gray-800 mg-b-5">Página de Productos</h4>
-            <p class="mg-b-0">Aquí voy a configurar mi página de productos</p>
+            <h4 class="tx-gray-800 mg-b-5">Gestión de Productos</h4>
+            <p class="mg-b-0 tx-gray-600">Consulta y administra el catálogo de productos</p>
       </div>
 
      <div class="br-pagebody">
@@ -706,7 +708,7 @@
         <div class="br-section-wrapper">
           <h6 class="tx-gray-800 tx-uppercase tx-bold tx-14 mg-b-10">Mantenimiento de Productos</h6>
 
-              <button id="btnNuevo" class="btn btn-indigo disabled btn-block mg-b-10">Nuevo Registro</button>
+              <button id="btnNuevo" class="btn btn-indigo mg-b-15">Nuevo Registro</button>
             
 
           <div class="table-wrapper">
@@ -756,6 +758,7 @@
 
     <script src="../../public/js/bracket.js"></script>
     <script src="mntproducto.js"></script>
+    <script src="../../public/js/theme-toggle.js"></script>
     
     <script src="//cdn.jsdelivr.net/npm/sweetalert2@10"></script>
 
