@@ -12,7 +12,7 @@ class Usuario extends Conectar
         parent::set_names();
 
         $sql = "SELECT
-                    usu_id AS user_id,
+                    user_id,
                     usu_nom AS user_nom,
                     '' AS user_ape,
                     usu_sesion AS user_usuario,
@@ -39,13 +39,13 @@ class Usuario extends Conectar
         parent::set_names();
 
         $sql = "SELECT
-                    usu_id AS user_id,
+                    user_id,
                     usu_nom AS user_nom,
                     '' AS user_ape,
                     usu_sesion AS user_usuario,
                     usu_clave AS user_contra
                 FROM tm_usuario
-                WHERE usu_id = ?";
+                WHERE user_id = ?";
 
         $sql = $conectar->prepare($sql);
         $sql->bindValue(1, $user_id);
@@ -67,7 +67,7 @@ class Usuario extends Conectar
                 SET
                     est = 0,
                     fech_elim = NOW()
-                WHERE usu_id = ?
+                WHERE user_id = ?
                 AND est = 1";
 
         $sql = $conectar->prepare($sql);
@@ -108,7 +108,17 @@ class Usuario extends Conectar
         $sql->bindValue(2, $user_usuario);
         $sql->bindValue(3, password_hash($user_contra, PASSWORD_DEFAULT));
 
-        return $sql->execute();
+        $resultado = $sql->execute();
+
+        if ($resultado) {
+            $nuevo_id = $conectar->lastInsertId();
+            $sync = $conectar->prepare("UPDATE tm_usuario SET usu_id = ? WHERE user_id = ?");
+            $sync->bindValue(1, $nuevo_id);
+            $sync->bindValue(2, $nuevo_id);
+            $sync->execute();
+        }
+
+        return $resultado;
     }
 
 
@@ -134,7 +144,7 @@ class Usuario extends Conectar
                         usu_sesion = ?,
                         usu_clave = ?,
                         fech_modi = NOW()
-                    WHERE usu_id = ?";
+                    WHERE user_id = ?";
 
             $sql = $conectar->prepare($sql);
             $sql->bindValue(1, $user_nom);
@@ -149,7 +159,7 @@ class Usuario extends Conectar
                         usu_nom = ?,
                         usu_sesion = ?,
                         fech_modi = NOW()
-                    WHERE usu_id = ?";
+                    WHERE user_id = ?";
 
             $sql = $conectar->prepare($sql);
             $sql->bindValue(1, $user_nom);
@@ -168,7 +178,7 @@ class Usuario extends Conectar
         $conectar = parent::conexion();
         parent::set_names();
 
-        $sql = "SELECT usu_id, usu_nom, usu_sesion, usu_clave
+        $sql = "SELECT user_id AS usu_id, usu_nom, usu_sesion, usu_clave
                 FROM tm_usuario
                 WHERE usu_sesion = ? AND est = 1
                 LIMIT 1";
@@ -194,7 +204,7 @@ class Usuario extends Conectar
         $conectar = parent::conexion();
         parent::set_names();
 
-        $sql = "SELECT usu_id FROM tm_usuario WHERE usu_sesion = ? LIMIT 1";
+        $sql = "SELECT user_id FROM tm_usuario WHERE usu_sesion = ? LIMIT 1";
         $sql = $conectar->prepare($sql);
         $sql->bindValue(1, $usuario);
         $sql->execute();

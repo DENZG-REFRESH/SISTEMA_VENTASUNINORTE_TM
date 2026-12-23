@@ -2,7 +2,8 @@
   var key = 'uninorte-theme';
 
   function applyTheme(theme) {
-    document.body.classList.toggle('theme-dark', theme === 'dark');
+    document.documentElement.classList.toggle('theme-dark', theme === 'dark');
+    if (document.body) document.body.classList.toggle('theme-dark', theme === 'dark');
     document.querySelectorAll('[data-theme-toggle]').forEach(function (button) {
       var icon = button.querySelector('[data-theme-icon]');
       var label = button.querySelector('[data-theme-label]');
@@ -20,7 +21,7 @@
     document.querySelectorAll('[data-theme-toggle]').forEach(function (button) {
       button.onclick = function (event) {
         event.preventDefault();
-        var next = document.body.classList.contains('theme-dark') ? 'light' : 'dark';
+        var next = document.documentElement.classList.contains('theme-dark') ? 'light' : 'dark';
         localStorage.setItem(key, next);
         applyTheme(next);
       };

@@ -34,23 +34,35 @@ switch ($_GET["op"]) {
         break;
 
     case "guardaryeditar":
-        $datos = $producto->get_producto_x_id($_POST["prod_id"]);
-        if (empty($_POST["prod_id"])) {
-            if (is_array($datos) == true and count($datos) == 0) {
-                $producto->insert_product($_POST["prod_nom"]);
-            }
+        $prod_id = $_POST["prod_id"] ?? "";
+        $prod_nom = trim($_POST["prod_nom"] ?? "");
+
+        if ($prod_nom === "") {
+            echo json_encode(["status" => "error", "message" => "Ingrese el nombre del producto"]);
+            break;
+        }
+
+        if ($prod_id === "") {
+            $producto->insert_product($prod_nom);
+            echo json_encode(["status" => "success", "message" => "Producto registrado correctamente"]);
         } else {
-            $producto->update_product($_POST["prod_id"], $_POST["prod_nom"]);
+            $producto->update_product($prod_id, $prod_nom);
+            echo json_encode(["status" => "success", "message" => "Producto actualizado correctamente"]);
         }
         break;
 
     case "mostrar":
-        $datos = $producto->get_producto_x_id($_POST["prod_id"]);
-        if (is_array($datos) == true and count($datos) > 0) {
-            foreach ($datos as $row) {
-                $output["prod_id"] = $row["prod_id"];
-                $output["prod_nom"] = $row["prod_nom"];
-            }
+        $prod_id = $_POST["prod_id"] ?? "";
+        $datos = $prod_id !== "" ? $producto->get_producto_x_id($prod_id) : [];
+
+        if (is_array($datos) && count($datos) > 0) {
+            $row = $datos[0];
+            echo json_encode([
+                "prod_id" => $row["prod_id"],
+                "prod_nom" => $row["prod_nom"]
+            ], JSON_UNESCAPED_UNICODE);
+        } else {
+            echo json_encode(["status" => "error", "message" => "Producto no encontrado"]);
         }
         break;
 

@@ -40,6 +40,9 @@
     <!-- Bracket CSS -->
     <link rel="stylesheet" href="../../public/css/bracket.css">
     <link rel="stylesheet" href="../../public/css/system-ui.css">
+    <script>
+      try { if (localStorage.getItem('uninorte-theme') === 'dark') document.documentElement.classList.add('theme-dark'); } catch (e) {}
+    </script>
   </head>
 
   <body>
@@ -725,7 +728,6 @@
               <thead>
                   <tr>
                           <th class="wd-15p">Nombre</th>
-                          <th class="wd-15p">Apellido</th>
                           <th class="wd-20p">Usuario</th>
                           <th class="wd-20p">Editar</th>
                           <th class="wd-20p">Eliminar</th>

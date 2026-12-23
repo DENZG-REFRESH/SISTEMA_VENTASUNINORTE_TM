@@ -40,6 +40,9 @@
     <!-- Bracket CSS -->
     <link rel="stylesheet" href="../../public/css/bracket.css">
     <link rel="stylesheet" href="../../public/css/system-ui.css">
+    <script>
+      try { if (localStorage.getItem('uninorte-theme') === 'dark') document.documentElement.classList.add('theme-dark'); } catch (e) {}
+    </script>
   </head>
 
   <body>

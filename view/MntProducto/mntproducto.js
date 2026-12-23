@@ -77,12 +77,35 @@ function guardaryeditar(e){
                 'El registro se guardó correctamente.',
                 'success'
             )
+
+            cerrarModalProducto();
         }
     });
 }
 
 function editar(prod_id){
-    console.log(prod_id);
+    $.post("../../controller/producto.php?op=mostrar", {prod_id: prod_id}, function(data){
+        try {
+            var producto = typeof data === "string" ? JSON.parse(data) : data;
+
+            if (!producto || !producto.prod_id) {
+                swal.fire('Atención', 'No se encontró el producto.', 'warning');
+                return;
+            }
+
+            $('#prod_id').val(producto.prod_id);
+            $('#producto_form [name="prod_nom"]').val(producto.prod_nom);
+            $('#mdltitulo').html('Editar Producto');
+            $('#modalmantenimiento').modal('show');
+        } catch (error) {
+            console.error(error);
+            swal.fire('Error', 'No fue posible cargar el producto.', 'error');
+        }
+    }).fail(function(xhr){
+        console.error(xhr.responseText);
+        swal.fire('Error', 'No fue posible cargar el producto.', 'error');
+    });
+	abrirModalProducto();
 }
 
 function eliminar(prod_id){
@@ -112,9 +135,31 @@ function eliminar(prod_id){
     })
 }
 
+$(document).on("click", "[data-dismiss='modal']", function(){
+    cerrarModalProducto();
+});
+
 $(document).on("click","#btnNuevo", function(){
+    $('#producto_form')[0].reset();
+    $('#prod_id').val('');
     $('#mdltitulo').html('Nuevo Registro');
     $('#modalmantenimiento').modal('show');
+	abrirModalProducto();
 });
+
+function abrirModalProducto(){
+    var $modal = $('#modalmantenimiento');
+    $modal.addClass('show').attr('aria-modal', 'true').attr('aria-hidden', 'false').css({display:'block', paddingRight:'17px'});
+    if ($('#modal-backdrop-producto').length === 0) {
+        $('body').append('<div id="modal-backdrop-producto" class="modal-backdrop fade show"></div>');
+    }
+    $('body').addClass('modal-open');
+}
+
+function cerrarModalProducto(){
+    $('#modalmantenimiento').removeClass('show').attr('aria-hidden', 'true').removeAttr('aria-modal').hide();
+    $('#modal-backdrop-producto').remove();
+    $('body').removeClass('modal-open').css('padding-right', '');
+}
 
 init();

@@ -106,6 +106,9 @@
     </div><!-- d-flex -->
     <button type="button" class="theme-toggle login-theme-toggle" data-theme-toggle><i data-theme-icon class="icon ion-ios-moon-outline"></i><span data-theme-label>Modo oscuro</span></button>
 
+    <script>
+      try { if (localStorage.getItem('uninorte-theme') === 'dark') document.documentElement.classList.add('theme-dark'); } catch (e) {}
+    </script>
     <script src="../../public/lib/jquery/jquery.js"></script>
     <script src="../../public/lib/popper.js/popper.js"></script>
     <script src="../../public/lib/bootstrap/bootstrap.js"></script>
